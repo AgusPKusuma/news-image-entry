@@ -28,18 +28,15 @@ function crc32(buf){let c=~0;for(const b of buf){c^=b;for(let k=0;k<8;k++)c=(c>>
 function chunk(tag,data){const t=Buffer.from(tag),len=Buffer.alloc(4),crc=Buffer.alloc(4);len.writeUInt32BE(data.length);crc.writeUInt32BE(crc32(Buffer.concat([t,data])));return Buffer.concat([len,t,data,crc])}
 function png(){const raw=Buffer.alloc((W*4+1)*H);for(let y=0;y<H;y++){const row=y*(W*4+1);raw[row]=0;pix.copy(raw,row+1,y*W*4,(y+1)*W*4)}const ih=Buffer.alloc(13);ih.writeUInt32BE(W,0);ih.writeUInt32BE(H,4);ih[8]=8;ih[9]=6;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',zlib.deflateSync(raw,{level:9})),chunk('IEND',Buffer.alloc(0))])}
 // Warm stock-paper field.
-rect(0,0,W,H,C.paper);rect(0,0,W,17,C.red);rect(42,34,940,2,C.ink);text('THE WORLD / THURSDAY',56,51,2,C.red);center('THURSDAY 3 DECEMBER 2026',512,88,5,C.ink);text('FIVE FRONTS. ONE DAY.',58,158,2,C.muted);rect(42,193,940,3,C.ink);
-// Main lead: attack in Ukraine.
-rect(42,219,940,276,C.ink);text('EUROPE  /  WAR',66,240,2,C.gold);text('KYIV AND KHARKIV',66,271,5,C.white,1);text('RUSSIAN STRIKES',66,315,3,C.white);text('KILL AT LEAST 17',66,344,3,C.white);text('DRONES HIT KYIV; KHARKIV BUS STATION STRUCK',66,390,1,C.pale);icon('ukraine',866,342);rect(66,449,845,1,C.muted);text('GERMAN EMBASSY DAMAGED NEAR KYIV BLAST',66,463,1,C.gold);
-// Four compact dispatches, each independently legible.
+rect(0,0,W,H,C.paper);rect(0,0,W,17,C.red);center('THURSDAY 3 DECEMBER 2026',512,39,6,C.ink);center('NEWS OF 3 DEC 2026',512,96,4,C.red);rect(42,145,940,3,C.ink);
+// Main lead: attacks across Ukraine.
+rect(42,166,940,300,C.ink);text('UKRAINE',66,179,4,C.gold);text('KYIV AND KHARKIV',66,216,6,C.white);text('RUSSIAN STRIKES',66,264,5,C.white);text('AT LEAST 17 KILLED',66,305,5,C.white);icon('ukraine',866,298);text('DRONES HIT KYIV',66,351,4,C.pale);text('KHARKIV BUS STATION HIT',66,385,4,C.gold);text('GERMAN EMBASSY DAMAGED',66,419,4,C.pale);rect(66,458,845,1,C.muted);
+// Four date-verified dispatches in readable rows.
 const cards=[
- {x:42,y:518,w:448,h:204,num:'02',region:'EAST ASIA',head:['KIM LEAVES','BEIJING'],detail:'KCNA REPORTS WEDNESDAY EXIT',icon:'train',tone:C.blue},
- {x:534,y:518,w:448,h:204,num:'03',region:'PACIFIC',head:['BOUGAINVILLE','INDEPENDENCE'],detail:'AUSTRALIA BACKS A DEAL',icon:'island',tone:C.green},
- {x:42,y:746,w:448,h:204,num:'04',region:'MIDDLE EAST',head:['US DROPS IRAN','DEAL PUSH'],detail:'TRUMP: NO AGREEMENT SOUGHT',icon:'document',tone:C.red},
- {x:534,y:746,w:448,h:204,num:'05',region:'AUSTRALIA',head:['FLINDERS ISLAND','FIRE FLARES'],detail:'NEW EMERGENCY WARNING',icon:'fire',tone:C.gold}
+ {y:481,head:'KIM ENDS CHINA VISIT',detail:'YONHAP REPORTS KIM HEADED HOME',icon:'train',tone:C.blue},
+ {y:610,head:'BOUGAINVILLE INDEPENDENCE',detail:'AUSTRALIA BACKS FINAL AGREEMENT',icon:'island',tone:C.green},
+ {y:739,head:'US DROPS IRAN DEAL PUSH',detail:'TRUMP: US NO LONGER SEEKS A DEAL',icon:'document',tone:C.red},
+ {y:868,head:'FLINDERS ISLAND FIRE',detail:'NEW WARNING AS BUSHFIRE FLARES',icon:'fire',tone:C.gold}
 ];
-for(const a of cards){rect(a.x,a.y,a.w,a.h,C.white);rect(a.x,a.y,7,a.h,a.tone);text(a.num,a.x+23,a.y+20,2,a.tone);text(a.region,a.x+66,a.y+20,1,C.muted);icon(a.icon,a.x+369,a.y+111);text(a.head[0],a.x+24,a.y+65,3,C.ink);text(a.head[1],a.x+24,a.y+101,3,C.ink);rect(a.x+24,a.y+151,232,2,a.tone);text(a.detail,a.x+24,a.y+171,1,C.muted)}
-rect(42,977,940,2,C.ink);text('WORLD DESK   /   THURSDAY EDITION',50,990,1,C.muted);text('3 DEC 2026',824,990,1,C.red);
+for(const a of cards){rect(42,a.y,940,118,C.white);rect(42,a.y,7,118,a.tone);icon(a.icon,98,a.y+59);text(a.head,166,a.y+15,5,C.ink);text(a.detail,166,a.y+66,4,C.muted)}
 const dir=process.env.MAKEFUN_OUTPUT_DIR||'out';fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'entry.png'),png());
-
-
