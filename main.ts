@@ -33,12 +33,13 @@ rect(0,0,W,H,C.paper);rect(0,0,W,17,C.red);rect(42,34,940,2,C.ink);text('THE WOR
 rect(42,219,940,276,C.ink);text('EUROPE  /  WAR',66,240,2,C.gold);text('KYIV AND KHARKIV',66,271,5,C.white,1);text('RUSSIAN STRIKES',66,315,3,C.white);text('KILL AT LEAST 17',66,344,3,C.white);text('DRONES HIT KYIV; KHARKIV BUS STATION STRUCK',66,390,1,C.pale);icon('ukraine',866,342);rect(66,449,845,1,C.muted);text('GERMAN EMBASSY DAMAGED NEAR KYIV BLAST',66,463,1,C.gold);
 // Four compact dispatches, each independently legible.
 const cards=[
- {x:42,y:518,w:448,h:204,num:'02',region:'EAST ASIA',head:['KIM LEAVES','CHINA'],detail:'KCNA REPORTS DEPARTURE',icon:'train',tone:C.blue},
+ {x:42,y:518,w:448,h:204,num:'02',region:'EAST ASIA',head:['KIM LEAVES','BEIJING'],detail:'KCNA REPORTS WEDNESDAY EXIT',icon:'train',tone:C.blue},
  {x:534,y:518,w:448,h:204,num:'03',region:'PACIFIC',head:['BOUGAINVILLE','INDEPENDENCE'],detail:'AUSTRALIA BACKS A DEAL',icon:'island',tone:C.green},
- {x:42,y:746,w:448,h:204,num:'04',region:'MIDDLE EAST',head:['US ENDS PUSH','FOR IRAN DEAL'],detail:'TRUMP SAYS NO TALKS',icon:'document',tone:C.red},
+ {x:42,y:746,w:448,h:204,num:'04',region:'MIDDLE EAST',head:['US DROPS IRAN','DEAL PUSH'],detail:'TRUMP: NO AGREEMENT SOUGHT',icon:'document',tone:C.red},
  {x:534,y:746,w:448,h:204,num:'05',region:'AUSTRALIA',head:['FLINDERS ISLAND','FIRE FLARES'],detail:'NEW EMERGENCY WARNING',icon:'fire',tone:C.gold}
 ];
 for(const a of cards){rect(a.x,a.y,a.w,a.h,C.white);rect(a.x,a.y,7,a.h,a.tone);text(a.num,a.x+23,a.y+20,2,a.tone);text(a.region,a.x+66,a.y+20,1,C.muted);icon(a.icon,a.x+369,a.y+111);text(a.head[0],a.x+24,a.y+65,3,C.ink);text(a.head[1],a.x+24,a.y+101,3,C.ink);rect(a.x+24,a.y+151,232,2,a.tone);text(a.detail,a.x+24,a.y+171,1,C.muted)}
 rect(42,977,940,2,C.ink);text('WORLD DESK   /   THURSDAY EDITION',50,990,1,C.muted);text('3 DEC 2026',824,990,1,C.red);
 const dir=process.env.MAKEFUN_OUTPUT_DIR||'out';fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'entry.png'),png());
+
 
