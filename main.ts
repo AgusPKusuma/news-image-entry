@@ -17,7 +17,7 @@ function text(s,x,y,scale,color,spacing=1){let xx=x;for(const ch of s.toUpperCas
 function center(s,x,y,scale,color){const width=[...s].reduce((n,ch)=>n+(ch===' '?4:6)*scale+1,0)-1;text(s,Math.round(x-width/2),y,scale,color)}
 function icon(type,cx,cy){circle(cx,cy,49,C.white);circle(cx,cy,45,C.pale);
  if(type==='ukraine'){// skyline, windows, smoke and descending drone
-  rect(cx-32,cy+4,22,27,C.ink);rect(cx-7,cy-12,25,43,C.ink);rect(cx+17,cy-1,19,32,C.ink);poly([[cx-13,cy-12],[cx+2,cy-27],[cx+17,cy-12]],C.red);for(let y=cy+11;y<cy+26;y+=10)for(let x=cx-27;x<cx-15;x+=9)rect(x,y,4,4,C.gold);for(let y=cy-4;y<cy+23;y+=10)for(let x=cx;y<0;x++){} // intentional no-op removed by next edit
+  rect(cx-32,cy+4,22,27,C.ink);rect(cx-7,cy-12,25,43,C.ink);rect(cx+17,cy-1,19,32,C.ink);poly([[cx-13,cy-12],[cx+2,cy-27],[cx+17,cy-12]],C.red);for(let y=cy+11;y<cy+26;y+=10)for(let x=cx-27;x<cx-15;x+=9)rect(x,y,4,4,C.gold);
   rect(cx-1,cy-2,5,5,C.gold);rect(cx+9,cy-2,5,5,C.gold);rect(cx-1,cy+9,5,5,C.gold);rect(cx+9,cy+9,5,5,C.gold);line(cx-27,cy-30,cx-11,cy-30,4,C.red);line(cx-19,cy-34,cx-19,cy-26,4,C.red);line(cx+24,cy-33,cx+34,cy-33,3,C.ink);line(cx+29,cy-39,cx+29,cy-27,3,C.ink);line(cx+9,cy-25,cx+23,cy-34,3,C.ink);
  }else if(type==='train'){rect(cx-34,cy-15,64,38,C.ink);poly([[cx-27,cy-15],[cx-18,cy-28],[cx+10,cy-28],[cx+24,cy-15]],C.red);rect(cx-15,cy-23,12,10,C.blue);rect(cx+1,cy-23,10,10,C.blue);circle(cx-18,cy+25,7,C.ink);circle(cx+18,cy+25,7,C.ink);line(cx+30,cy+4,cx+40,cy-7,3,C.red);line(cx+40,cy-7,cx+35,cy-10,3,C.red);line(cx+40,cy-7,cx+38,cy-1,3,C.red)}
  else if(type==='island'){poly([[cx-34,cy-7],[cx-25,cy-19],[cx-12,cy-13],[cx-4,cy-22],[cx+10,cy-12],[cx+27,cy-15],[cx+36,cy-2],[cx+24,cy+17],[cx+6,cy+23],[cx-9,cy+14],[cx-24,cy+18],[cx-35,cy+5]],C.green);circle(cx-7,cy-2,4,C.gold);circle(cx+14,cy+7,3,C.gold);line(cx-35,cy+31,cx+35,cy+31,3,C.ink);line(cx-24,cy+37,cx+24,cy+37,3,C.ink)}
@@ -28,9 +28,9 @@ function crc32(buf){let c=~0;for(const b of buf){c^=b;for(let k=0;k<8;k++)c=(c>>
 function chunk(tag,data){const t=Buffer.from(tag),len=Buffer.alloc(4),crc=Buffer.alloc(4);len.writeUInt32BE(data.length);crc.writeUInt32BE(crc32(Buffer.concat([t,data])));return Buffer.concat([len,t,data,crc])}
 function png(){const raw=Buffer.alloc((W*4+1)*H);for(let y=0;y<H;y++){const row=y*(W*4+1);raw[row]=0;pix.copy(raw,row+1,y*W*4,(y+1)*W*4)}const ih=Buffer.alloc(13);ih.writeUInt32BE(W,0);ih.writeUInt32BE(H,4);ih[8]=8;ih[9]=6;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',zlib.deflateSync(raw,{level:9})),chunk('IEND',Buffer.alloc(0))])}
 // Warm stock-paper field.
-rect(0,0,W,H,C.paper);rect(0,0,W,17,C.red);rect(42,34,940,2,C.ink);text('THE WORLD / THURSDAY',56,51,2,C.red);text('3 DECEMBER 2026',55,88,8,C.ink,1);text('FIVE FRONTS. ONE DAY.',58,158,2,C.muted);rect(42,193,940,3,C.ink);
+rect(0,0,W,H,C.paper);rect(0,0,W,17,C.red);rect(42,34,940,2,C.ink);text('THE WORLD / THURSDAY',56,51,2,C.red);center('THURSDAY 3 DECEMBER 2026',512,88,5,C.ink);text('FIVE FRONTS. ONE DAY.',58,158,2,C.muted);rect(42,193,940,3,C.ink);
 // Main lead: attack in Ukraine.
-rect(42,219,940,276,C.ink);text('EUROPE  /  WAR',66,240,2,C.gold);text('KYIV + KHARKIV',66,271,5,C.white,1);text('RUSSIAN STRIKES',66,315,3,C.white);text('KILL AT LEAST 17',66,344,3,C.white);text('DRONES HIT KYIV; KHARKIV BUS STATION STRUCK',66,390,1,C.pale);icon('ukraine',866,342);rect(66,449,845,1,C.muted);text('GERMAN EMBASSY DAMAGED NEAR KYIV BLAST',66,463,1,C.gold);
+rect(42,219,940,276,C.ink);text('EUROPE  /  WAR',66,240,2,C.gold);text('KYIV AND KHARKIV',66,271,5,C.white,1);text('RUSSIAN STRIKES',66,315,3,C.white);text('KILL AT LEAST 17',66,344,3,C.white);text('DRONES HIT KYIV; KHARKIV BUS STATION STRUCK',66,390,1,C.pale);icon('ukraine',866,342);rect(66,449,845,1,C.muted);text('GERMAN EMBASSY DAMAGED NEAR KYIV BLAST',66,463,1,C.gold);
 // Four compact dispatches, each independently legible.
 const cards=[
  {x:42,y:518,w:448,h:204,num:'02',region:'EAST ASIA',head:['KIM LEAVES','CHINA'],detail:'KCNA REPORTS DEPARTURE',icon:'train',tone:C.blue},
@@ -41,3 +41,4 @@ const cards=[
 for(const a of cards){rect(a.x,a.y,a.w,a.h,C.white);rect(a.x,a.y,7,a.h,a.tone);text(a.num,a.x+23,a.y+20,2,a.tone);text(a.region,a.x+66,a.y+20,1,C.muted);icon(a.icon,a.x+369,a.y+111);text(a.head[0],a.x+24,a.y+65,3,C.ink);text(a.head[1],a.x+24,a.y+101,3,C.ink);rect(a.x+24,a.y+151,232,2,a.tone);text(a.detail,a.x+24,a.y+171,1,C.muted)}
 rect(42,977,940,2,C.ink);text('WORLD DESK   /   THURSDAY EDITION',50,990,1,C.muted);text('3 DEC 2026',824,990,1,C.red);
 const dir=process.env.MAKEFUN_OUTPUT_DIR||'out';fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'entry.png'),png());
+
