@@ -23,7 +23,9 @@ function icon(type,cx,cy){circle(cx,cy,49,C.white);circle(cx,cy,45,C.pale);
  else if(type==='island'){poly([[cx-34,cy-7],[cx-25,cy-19],[cx-12,cy-13],[cx-4,cy-22],[cx+10,cy-12],[cx+27,cy-15],[cx+36,cy-2],[cx+24,cy+17],[cx+6,cy+23],[cx-9,cy+14],[cx-24,cy+18],[cx-35,cy+5]],C.green);circle(cx-7,cy-2,4,C.gold);circle(cx+14,cy+7,3,C.gold);line(cx-35,cy+31,cx+35,cy+31,3,C.ink);line(cx-24,cy+37,cx+24,cy+37,3,C.ink)}
  else if(type==='document'){rect(cx-27,cy-34,50,65,C.white);rect(cx-27,cy-34,50,9,C.red);for(let y=cy-15;y<cy+20;y+=10)rect(cx-17,y,29,3,C.ink);line(cx+12,cy+14,cx+32,cy+34,6,C.red);line(cx+32,cy+14,cx+12,cy+34,6,C.red)}
  else if(type==='court'){poly([[cx-36,cy-15],[cx,cy-36],[cx+36,cy-15]],C.ink);rect(cx-35,cy-13,70,6,C.red);for(let x=cx-25;x<=cx+15;x+=20)rect(x,cy-5,8,35,C.ink);rect(cx-38,cy+30,76,6,C.ink);rect(cx-42,cy+37,84,5,C.red)}
- else if(type==='mic'){line(cx-23,cy+30,cx+20,cy-13,8,C.ink);line(cx+20,cy-13,cx+29,cy-22,9,C.red);line(cx+11,cy-22,cx+29,cy-4,6,C.red);line(cx-31,cy+38,cx-18,cy+25,7,C.ink)}
+ else if(type==='chip'){rect(cx-22,cy-22,44,44,C.ink);rect(cx-12,cy-12,24,24,C.blue);for(let p=-15;p<=15;p+=10){rect(cx+p,cy-32,4,10,C.red);rect(cx+p,cy+22,4,10,C.red);rect(cx-32,cy+p,10,4,C.red);rect(cx+22,cy+p,10,4,C.red)}}
+ else if(type==='flood'){poly([[cx-37,cy-5],[cx,cy-34],[cx+37,cy-5]],C.ink);rect(cx-29,cy-5,58,25,C.blue);rect(cx-5,cy+4,12,16,C.white);for(let y=cy+24;y<=cy+37;y+=10){line(cx-37,y,cx-16,y-5,4,C.blue);line(cx-16,y-5,cx+5,y,4,C.blue);line(cx+5,y,cx+26,y-5,4,C.blue);line(cx+26,y-5,cx+38,y,4,C.blue)}}
+ else if(type==='famine'){circle(cx+25,cy-24,10,C.gold);poly([[cx-39,cy+18],[cx-20,cy-6],[cx-4,cy+9],[cx+10,cy-12],[cx+36,cy+18]],C.ink);line(cx-40,cy+25,cx+40,cy+25,3,C.red);line(cx-20,cy+26,cx-9,cy+38,3,C.red);line(cx-9,cy+38,cx-2,cy+28,3,C.red);line(cx+17,cy+26,cx+7,cy+38,3,C.red)}
  else if(type==='fire'){poly([[cx-31,cy+31],[cx-28,cy+5],[cx-15,cy+12],[cx-9,cy-12],[cx+3,cy+2],[cx+17,cy-24],[cx+30,cy+4],[cx+29,cy+31]],C.ink);poly([[cx-18,cy+31],[cx-9,cy+11],[cx-3,cy+18],[cx+9,cy-3],[cx+22,cy+31]],C.red);poly([[cx-3,cy+31],[cx+3,cy+18],[cx+10,cy+23],[cx+15,cy+31]],C.gold);line(cx-40,cy+35,cx+40,cy+35,3,C.ink)}
 }
 function crc32(buf){let c=~0;for(const b of buf){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xEDB88320:0)}return (~c)>>>0}
@@ -32,13 +34,13 @@ function png(){const raw=Buffer.alloc((W*4+1)*H);for(let y=0;y<H;y++){const row=
 // Warm stock-paper field.
 rect(0,0,W,H,C.paper);rect(0,0,W,17,C.red);center('THURSDAY 3 DECEMBER 2026',512,39,6,C.ink);center('NEWS OF 3 DEC 2026',512,96,4,C.red);rect(42,145,940,3,C.ink);
 // Main lead: attacks across Ukraine.
-rect(42,166,940,300,C.ink);text('UKRAINE',66,179,4,C.gold);text('KYIV AND KHARKIV',66,216,6,C.white);text('RUSSIAN STRIKES',66,264,5,C.white);text('AT LEAST 17 KILLED',66,305,5,C.white);icon('ukraine',866,298);text('DRONES HIT KYIV',66,351,4,C.pale);text('KHARKIV BUS STATION HIT',66,385,4,C.gold);text('GERMAN EMBASSY DAMAGED',66,419,4,C.pale);rect(66,458,845,1,C.muted);
+rect(42,166,940,300,C.ink);text('UKRAINE',66,179,4,C.gold);text('KYIV AND KHARKIV',66,216,6,C.white);text('RUSSIAN STRIKES',66,264,5,C.white);text('AT LEAST 21 KILLED',66,305,5,C.white);icon('ukraine',866,298);text('DRONES HIT KYIV',66,351,4,C.pale);text('KHARKIV BUS STATION HIT',66,385,4,C.gold);text('GERMAN EMBASSY DAMAGED',66,419,4,C.pale);rect(66,458,845,1,C.muted);
 // Four date-verified dispatches in readable rows.
 const cards=[
- {y:481,head:'KIM ENDS CHINA VISIT',detail:'YONHAP REPORTS KIM HEADED HOME',icon:'train',tone:C.blue},
- {y:610,head:'KIM 5-YEAR TERM UPHELD',detail:'S KOREA SUPREME COURT RULES',icon:'court',tone:C.green},
- {y:739,head:'HUANG TESTIFIES IN SENATE',detail:'PUBLIC US CONGRESS HEARING',icon:'mic',tone:C.red},
- {y:868,head:'FLINDERS ISLAND FIRE',detail:'NEW WARNING AS BUSHFIRE FLARES',icon:'fire',tone:C.gold}
+ {y:481,head:'GAZA CAMPS FLOODED BY RAIN',detail:'RAIN FLOODS HOSPITAL WARDS',icon:'flood',tone:C.blue},
+ {y:610,head:'NVIDIA CEO JENSEN HUANG',detail:'SENATE HEARING ON CHIP EXPORTS',icon:'chip',tone:C.green},
+ {y:739,head:'KIM KEON HEE TERM UPHELD',detail:'S KOREA SUPREME COURT RULES',icon:'court',tone:C.red},
+ {y:868,head:'SOMALIA SOUTH SUDAN SUDAN',detail:'UN WARNS OF FAMINE RISK',icon:'famine',tone:C.gold}
 ];
-for(const a of cards){rect(42,a.y,940,118,C.white);rect(42,a.y,7,118,a.tone);icon(a.icon,98,a.y+59);text(a.head,166,a.y+15,5,C.ink);text(a.detail,166,a.y+66,4,C.muted)}
+for(const a of cards){rect(42,a.y,940,118,C.white);rect(42,a.y,7,118,a.tone);icon(a.icon,98,a.y+59);text(a.head,166,a.y+15,4,C.ink);text(a.detail,166,a.y+66,4,C.muted)}
 const dir=process.env.MAKEFUN_OUTPUT_DIR||'/output';fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'entry.png'),png());
