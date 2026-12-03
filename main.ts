@@ -37,10 +37,10 @@ rect(0,0,W,H,C.paper);rect(0,0,W,17,C.red);center('THURSDAY 3 DECEMBER 2026',512
 rect(42,166,940,300,C.ink);text('UKRAINE',66,179,4,C.gold);text('KYIV AND KHARKIV',66,216,6,C.white);text('RUSSIAN STRIKES',66,264,5,C.white);text('TOLL RISES TO 21+',66,305,5,C.white);icon('ukraine',866,298);text('DRONES HIT KYIV',66,351,4,C.pale);text('KHARKIV BUS STATION HIT',66,385,4,C.gold);text('GERMAN EMBASSY DAMAGED',66,419,4,C.pale);rect(66,458,845,1,C.muted);
 // Four date-verified dispatches in readable rows.
 const cards=[
- {y:481,head:'GAZA TENT CAMPS FLOODED',detail:'HOSPITAL WARDS SWAMPED',icon:'flood',tone:C.blue},
- {y:610,head:'NVIDIA CEO JENSEN HUANG',detail:'SENATE HEARING ON CHIP EXPORTS',icon:'chip',tone:C.green},
- {y:739,head:'EX-FIRST LADY KIM KEON HEE',detail:'5-YEAR TERM UPHELD BY COURT',icon:'court',tone:C.red},
- {y:868,head:'SOMALIA, SOUTH SUDAN, SUDAN',detail:'UN: FAMINE SIGNS FLASHING RED',icon:'famine',tone:C.gold}
+ {y:481,head:'20,000 TENTS FLOODED',detail:'HOSPITAL WARDS SWAMPED',icon:'flood',tone:C.blue},
+ {y:610,head:'NVIDIA CEO JENSEN HUANG',detail:'US SENATE HEARING ON CHIP EXPORTS',icon:'chip',tone:C.green},
+ {y:739,head:'SOUTH KOREA: KIM KEON HEE',detail:'5-YEAR TERM UPHELD',icon:'court',tone:C.red},
+ {y:868,head:'NEPAL DECLARES THOUSANDS DEAD',detail:'MISSING SINCE AUGUST FLOODS',icon:'famine',tone:C.gold}
 ];
 for(const a of cards){rect(42,a.y,940,118,C.white);rect(42,a.y,7,118,a.tone);icon(a.icon,98,a.y+59);text(a.head,166,a.y+15,4,C.ink);text(a.detail,166,a.y+66,4,C.muted)}
 const dir=process.env.MAKEFUN_OUTPUT_DIR||'/output';fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'entry.png'),png());
